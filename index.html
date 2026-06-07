@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Young Business Hub of Scotland</title>
+<meta name="description" content="A community of young, proactive, and developing entrepreneurs across Scotland.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0f;
+    --dark: #0f0f1a;
+    --card: #13131f;
+    --violet: #6c3fff;
+    --violet-mid: #8055ff;
+    --violet-glow: rgba(108,63,255,0.15);
+    --violet-border: rgba(108,63,255,0.25);
+    --cyan: #00d4ff;
+    --white: #f5f5ff;
+    --muted: #8888aa;
+    --border: rgba(255,255,255,0.07);
+    --gold: #fbbf24;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--violet); border-radius: 3px; }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom-color: var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .nav-logo-main { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: var(--white); letter-spacing: -0.02em; }
+  .nav-logo-sub { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 999px;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+  }
+
+  .lang-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    background: var(--violet);
+    color: var(--white);
+  }
+
+  .btn-nav-cta {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.55rem 1.25rem;
+    background: var(--violet);
+    color: var(--white);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-nav-cta:hover {
+    background: var(--violet-mid);
+    box-shadow: 0 0 30px rgba(108,63,255,0.4);
+    transform: translateY(-1px);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 0.5rem;
+    background: none;
+    border: none;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(10,10,15,0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .mobile-menu.open { display: flex; }
+
+  .mobile-menu a {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .mobile-menu a:hover { color: var(--violet); }
+
+  .mobile-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-size: 2rem;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .mobile-lang-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 8rem 2rem 4rem;
+  }
+
+  .hero-blobs {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+  }
+
+  .blob-1 {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--violet), transparent 70%);
+    top: -10%; left: -15%;
+    animation: blobFloat1 20s ease-in-out infinite;
+  }
+
+  .blob-2 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, var(--cyan), transparent 70%);
+    top: 20%; right: -10%;
+    animation: blobFloat2 25s ease-in-out infinite;
+  }
+
+  .blob-3 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #a855f7, transparent 70%);
+    bottom: 10%; left: 30%;
+    animation: blobFloat3 18s ease-in-out infinite;
+  }
+
+  @keyframes blobFloat1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(40px, -30px) scale(1.05); }
+    66% { transform: translate(-20px, 40px) scale(0.95); }
+  }
+
+  @keyframes blobFloat2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-50px, 30px) scale(1.08); }
+    66% { transform: translate(30px, -40px) scale(0.92); }
+  }
+
+  @keyframes blobFloat3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -50px) scale(1.1); }
+  }
+
+  /* CSS dots */
+  .hero-dots {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle, rgba(108,63,255,0.25) 1px, transparent 1px),
+      radial-gradient(circle, rgba(108,63,255,0.1) 1px, transparent 1px);
+    background-size: 60px 60px, 30px 30px;
+    background-position: 0 0, 15px 15px;
+    animation: dotsShift 40s linear infinite;
+  }
+
+  @keyframes dotsShift {
+    0% { background-position: 0 0, 15px 15px; }
+    100% { background-position: 60px 60px, 75px 75px; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--violet-border);
+    background: var(--violet-glow);
+    color: var(--muted);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero-title .line-white { color: var(--white); display: block; }
+  .hero-title .line-violet {
+    color: var(--violet);
+    display: block;
+    transform: skewX(-2deg);
+    display: inline-block;
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title .line-hub {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-title .hub-small {
+    font-size: 0.3em;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    -webkit-text-fill-color: var(--muted);
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    transform: translateY(-0.2em);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.3s both;
+    margin-bottom: 3rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.85rem 2rem;
+    background: linear-gradient(135deg, var(--violet), var(--violet-mid));
+    color: var(--white);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--violet-mid), var(--cyan));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary:hover { box-shadow: 0 0 40px rgba(108,63,255,0.5); transform: translateY(-2px); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--violet);
+    color: var(--violet);
+    box-shadow: 0 0 20px var(--violet-glow);
+  }
+
+  /* Floating stat cards */
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 130px;
+    transition: all 0.3s;
+  }
+
+  .stat-card:hover {
+    border-color: var(--violet-border);
+    box-shadow: 0 0 30px var(--violet-glow);
+    transform: translateY(-4px);
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* Ticker */
+  .ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    padding: 1.2rem 0;
+    background: rgba(108,63,255,0.08);
+    border-top: 1px solid var(--violet-border);
+    border-bottom: 1px solid var(--violet-border);
+    margin-top: 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ticker {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    padding: 0 2rem;
+  }
+
+  .ticker-item span { color: var(--violet); margin-right: 2rem; }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== REVEAL ANIMATION ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== SECTION COMMONS ===== */
+  section { position: relative; }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: var(--violet);
+    border-radius: 2px;
+  }
+
+  .section-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--white);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ===== ABOUT SECTION ===== */
+  .about {
+    background: var(--dark);
+    padding: 7rem 2rem;
+    overflow: hidden;
+  }
+
+  .about-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(6rem, 20vw, 16rem);
+    font-weight: 800;
+    color: var(--white);
+    opacity: 0.03;
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-quote-mark {
+    font-family: 'Syne', sans-serif;
+    font-size: 8rem;
+    line-height: 0.8;
+    color: var(--violet);
+    opacity: 0.4;
+    font-weight: 800;
+    margin-bottom: -1.5rem;
+  }
+
+  .about-mission {
+    font-size: 1.25rem;
+    color: var(--white);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .value-pills {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--violet-border);
+    background: var(--violet-glow);
+    color: var(--white);
+    transition: all 0.3s;
+  }
+
+  .pill:hover {
+    border-color: var(--violet);
+    box-shadow: 0 0 20px var(--violet-glow);
+    transform: translateY(-2px);
+  }
+
+  .about-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .about-stat-card {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .about-stat-card:hover {
+    border-color: var(--violet-border);
+    box-shadow: 0 0 30px var(--violet-glow);
+    transform: translateY(-4px);
+  }
+
+  .about-stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .about-stat-sub {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--violet);
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
+  .about-stat-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* ===== PROGRAMS SECTION ===== */
+  .programs {
+    background: var(--black);
+    padding: 7rem 2rem;
+  }
+
+  .programs-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .program-card {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .program-card:hover {
+    border-color: var(--violet-border);
+    box-shadow: 0 20px 60px rgba(108,63,255,0.2);
+    transform: translateY(-6px);
+  }
+
+  .program-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .program-card-top {
+    height: 5px;
+    background: linear-gradient(90deg, var(--violet), var(--cyan));
+  }
+
+  .program-card.featured .program-card-top {
+    grid-column: 1 / -1;
+  }
+
+  .program-card-body {
+    padding: 2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .program-card.featured .program-card-body { grid-column: 1; }
+
+  .program-card-visual {
+    background: linear-gradient(135deg, var(--violet-glow), rgba(0,212,255,0.08));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    opacity: 0.8;
+  }
+
+  .program-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    display: inline-block;
+    margin-bottom: 1rem;
+    align-self: flex-start;
+  }
+
+  .tag-flagship { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: var(--white); }
+  .tag-workshop { background: rgba(251,191,36,0.15); color: var(--gold); border: 1px solid rgba(251,191,36,0.3); }
+  .tag-series { background: rgba(0,212,255,0.1); color: var(--cyan); border: 1px solid rgba(0,212,255,0.3); }
+
+  .program-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .program-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .program-location {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .program-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.7rem 1.5rem;
+    background: var(--violet);
+    color: var(--white);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all 0.3s;
+    align-self: flex-start;
+    border: none;
+    cursor: pointer;
+  }
+
+  .program-cta:hover {
+    background: var(--violet-mid);
+    box-shadow: 0 0 30px rgba(108,63,255,0.4);
+    transform: translateY(-2px);
+  }
+
+  /* ===== SPEAKERS SECTION ===== */
+  .speakers {
+    background: var(--card);
+    padding: 7rem 2rem;
+    clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%);
+    margin: -2rem 0;
+  }
+
+  .speakers-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .speakers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .speaker-card {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 2rem;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .speaker-card:hover {
+    border-color: var(--violet-border);
+    box-shadow: 0 20px 60px rgba(108,63,255,0.2);
+    transform: translateY(-6px);
+  }
+
+  .speaker-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+
+  .speaker-info { flex: 1; }
+
+  .speaker-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+
+  .speaker-role {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .speaker-talk {
+    font-size: 0.9rem;
+    color: var(--white);
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+  }
+
+  .speaker-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--violet-glow);
+    border: 1px solid var(--violet-border);
+    color: var(--violet);
+  }
+
+  .speaker-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1rem;
+    min-height: 200px;
+    border: 2px dashed rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .speaker-placeholder:hover {
+    border-color: var(--violet-border);
+    background: var(--violet-glow);
+  }
+
+  .speaker-placeholder-icon { font-size: 2.5rem; opacity: 0.5; }
+  .speaker-placeholder-text { font-size: 0.9rem; color: var(--muted); }
+
+  /* ===== JOIN / CTA SECTION ===== */
+  .join-section {
+    padding: 7rem 2rem;
+    background: linear-gradient(135deg, #3b1fa8, #6c3fff 40%, #00d4ff);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .join-bg-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .join-shape {
+    position: absolute;
+    opacity: 0.08;
+    background: var(--white);
+  }
+
+  .join-shape-1 {
+    width: 400px; height: 400px;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    top: -100px; right: 5%;
+  }
+
+  .join-shape-2 {
+    width: 300px; height: 300px;
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    bottom: -80px; left: 5%;
+  }
+
+  .join-shape-3 {
+    width: 200px; height: 200px;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    top: 30%; right: 20%;
+  }
+
+  .join-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+  .join-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+  }
+
+  .join-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .join-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.9rem 2rem;
+    background: var(--white);
+    color: var(--black);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-white:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+
+  .btn-outline-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.9rem 2rem;
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,0.6);
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-outline-white:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: var(--white);
+    transform: translateY(-3px);
+  }
+
+  /* ===== INSTAGRAM SECTION ===== */
+  .instagram-section {
+    background: var(--dark);
+    padding: 7rem 2rem;
+  }
+
+  .instagram-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .ig-card {
+    aspect-ratio: 1;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .ig-card:hover { transform: scale(1.03); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+  .ig-card-bg {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ig-1 .ig-card-bg { background: linear-gradient(135deg, #3b1fa8, var(--violet)); }
+  .ig-2 .ig-card-bg { background: linear-gradient(135deg, var(--violet), #a855f7); }
+  .ig-3 .ig-card-bg { background: linear-gradient(135deg, #0e7490, var(--cyan)); }
+  .ig-4 .ig-card-bg { background: linear-gradient(135deg, #92400e, var(--gold)); }
+  .ig-5 .ig-card-bg { background: linear-gradient(135deg, #1e3a5f, #3b82f6); }
+  .ig-6 .ig-card-bg { background: linear-gradient(135deg, #064e3b, #10b981); }
+
+  .ig-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,15,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .ig-card:hover .ig-overlay { opacity: 1; }
+
+  .ig-type {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--white);
+    text-transform: uppercase;
+    background: var(--violet);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .ig-icon {
+    font-size: 2.5rem;
+    opacity: 0.3;
+  }
+
+  .ig-cta {
+    text-align: center;
+  }
+
+  .ig-handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--violet);
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--violet-border);
+    border-radius: 999px;
+    background: var(--violet-glow);
+    transition: all 0.3s;
+  }
+
+  .ig-handle:hover {
+    border-color: var(--violet);
+    box-shadow: 0 0 30px var(--violet-glow);
+    transform: translateY(-2px);
+  }
+
+  /* ===== FOOTER / CONTACT ===== */
+  .contact-section {
+    background: var(--black);
+    padding: 5rem 2rem 3rem;
+    border-top: 1px solid var(--violet-border);
+  }
+
+  .contact-top {
+    text-align: center;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+  }
+
+  .contact-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 1rem;
+    letter-spacing: -0.03em;
+  }
+
+  .contact-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+  }
+
+  .footer-logo-text { display: flex; flex-direction: column; }
+  .footer-logo-main { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.9rem; color: var(--white); }
+  .footer-logo-sub { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    justify-content: center;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* ===== LANG TRANSITION ===== */
+  .lang-fade {
+    transition: opacity 0.2s ease;
+  }
+
+  .lang-fade.fading {
+    opacity: 0;
+  }
+
+  /* ===== THISTLE SVG ===== */
+  .thistle-icon { flex-shrink: 0; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .programs-grid { grid-template-columns: 1fr 1fr; }
+    .program-card.featured { grid-column: 1 / -1; }
+    .speakers-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .btn-nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-stats-grid { grid-template-columns: 1fr 1fr; }
+
+    .programs-grid { grid-template-columns: 1fr; }
+    .program-card.featured { grid-template-columns: 1fr; }
+    .program-card-visual { display: none; }
+
+    .speakers-grid { grid-template-columns: 1fr; }
+
+    .instagram-grid { grid-template-columns: repeat(2, 1fr); }
+    .instagram-grid .ig-card:last-child { display: none; }
+
+    .footer-bottom {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 1.5rem;
+    }
+
+    .footer-copy { text-align: center; }
+
+    .speakers { clip-path: polygon(0 1.5%, 100% 0, 100% 98.5%, 0 100%); }
+
+    .hero-stats { gap: 0.75rem; }
+    .stat-card { min-width: 110px; padding: 0.75rem 1rem; }
+  }
+
+  @media (max-width: 480px) {
+    .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+    .instagram-grid .ig-card:last-child { display: block; }
+    .ig-icon { font-size: 1.5rem; }
+
+    .join-btns { flex-direction: column; align-items: center; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .contact-btns { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="mainNav" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="Young Business Hub of Scotland Home">
+    <svg class="thistle-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="16" cy="10" r="5" stroke="#6c3fff" stroke-width="1.5" fill="none"/>
+      <path d="M16 15 Q13 18 12 22" stroke="#6c3fff" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M16 15 Q19 18 20 22" stroke="#6c3fff" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M16 22 L16 29" stroke="#6c3fff" stroke-width="2" stroke-linecap="round"/>
+      <path d="M11 9 Q9 7 10 5" stroke="#6c3fff" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <path d="M21 9 Q23 7 22 5" stroke="#6c3fff" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <path d="M16 5 L16 3" stroke="#6c3fff" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="16" cy="10" r="2.5" fill="rgba(108,63,255,0.3)"/>
+      <path d="M10 12 Q7 11 7 8" stroke="#6c3fff" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <path d="M22 12 Q25 11 25 8" stroke="#6c3fff" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="nav-logo-main" data-i18n="nav_logo_main">Young Business Hub</span>
+      <span class="nav-logo-sub" data-i18n="nav_logo_sub">of Scotland</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#about" data-i18n="nav_about">About</a></li>
+    <li><a href="#programs" data-i18n="nav_programs">Programs</a></li>
+    <li><a href="#speakers" data-i18n="nav_speakers">Events</a></li>
+    <li><a href="#speakers" data-i18n="nav_speakers_link">Speakers</a></li>
+    <li><a href="#join" data-i18n="nav_join">Join Us</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="lang-toggle" role="group" aria-label="Language selection">
+      <button class="lang-btn active" id="btnEn" onclick="setLang('en')" aria-pressed="true" aria-label="Switch to English">EN</button>
+      <button class="lang-btn" id="btnUa" onclick="setLang('ua')" aria-pressed="false" aria-label="Switch to Ukrainian">UA</button>
+    </div>
+    <a href="https://forms.gle/H3WWvBavbr5zhJG" target="_blank" rel="noopener noreferrer" class="btn-nav-cta" data-i18n="nav_cta">Submit Pitch →</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+  <button class="mobile-close" onclick="toggleMobile()" aria-label="Close menu">✕</button>
+  <a href="#about" onclick="toggleMobile()" data-i18n="nav_about">About</a>
+  <a href="#programs" onclick="toggleMobile()" data-i18n="nav_programs">Programs</a>
+  <a href="#speakers" onclick="toggleMobile()" data-i18n="nav_speakers">Events</a>
+  <a href="#speakers" onclick="toggleMobile()" data-i18n="nav_speakers_link">Speakers</a>
+  <a href="#join" onclick="toggleMobile()" data-i18n="nav_join">Join Us</a>
+  <a href="https://forms.gle/H3WWvBavbr5zhJG" target="_blank" rel="noopener noreferrer" data-i18n="nav_cta_long">Submit Your Pitch →</a>
+  <div class="mobile-lang-row">
+    <button class="lang-btn" id="mobileBtnEn" onclick="setLang('en')" style="font-size:1rem;padding:0.5rem 1.5rem;">EN</button>
+    <button class="lang-btn" id="mobileBtnUa" onclick="setLang('ua')" style="font-size:1rem;padding:0.5rem 1.5rem;">UA</button>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<main>
+<section class="hero" aria-label="Hero">
+  <div class="hero-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="hero-dots" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge" role="note">
+      🌿 <span data-i18n="hero_badge">Non-profit · Edinburgh, Scotland</span>
+    </div>
+
+    <h1 class="hero-title" aria-label="Young Business Hub of Scotland">
+      <span class="line-white" data-i18n="hero_line1">YOUNG</span>
+      <span class="line-violet" data-i18n="hero_line2">BUSINESS</span>
+      <span class="line-hub">
+        <span data-i18n="hero_line3">HUB</span>
+        <span class="hub-small" data-i18n="hero_line3_sub">of Scotland</span>
+      </span>
+    </h1>
+
+    <p class="hero-sub" data-i18n="hero_sub">
+      A community of young, proactive, and developing entrepreneurs across Scotland.
+    </p>
+
+    <div class="hero-btns">
+      <a href="https://forms.gle/H3WWvBavbr5zhJG" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <span data-i18n="hero_cta1">Submit Your Pitch</span> <span aria-hidden="true">→</span>
+      </a>
+      <a href="#about" class="btn-ghost" data-i18n="hero_cta2">Learn More</a>
+    </div>
+
+    <div class="hero-stats" role="list">
+      <div class="stat-card" role="listitem">
+        <div class="stat-num">209+</div>
+        <div class="stat-label" data-i18n="stat1">Community Members</div>
+      </div>
+      <div class="stat-card" role="listitem">
+        <div class="stat-num" data-i18n="stat2_num">Regular</div>
+        <div class="stat-label" data-i18n="stat2">Events</div>
+      </div>
+      <div class="stat-card" role="listitem">
+        <div class="stat-num" data-i18n="stat3_num">Non-Profit</div>
+        <div class="stat-label" data-i18n="stat3">Organisation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <span class="ticker-item"><span>·</span> ENTREPRENEURSHIP <span>·</span> SCOTLAND <span>·</span> INNOVATION <span>·</span> COMMUNITY <span>·</span> PITCHING <span>·</span> NETWORKING <span>·</span> GROWTH <span>·</span> EDINBURGH <span>·</span> STARTUPS <span>·</span> MENTORSHIP <span>·</span> YOUNG LEADERS <span>·</span> FUTURE BUILDERS <span>·</span></span>
+      <span class="ticker-item"><span>·</span> ENTREPRENEURSHIP <span>·</span> SCOTLAND <span>·</span> INNOVATION <span>·</span> COMMUNITY <span>·</span> PITCHING <span>·</span> NETWORKING <span>·</span> GROWTH <span>·</span> EDINBURGH <span>·</span> STARTUPS <span>·</span> MENTORSHIP <span>·</span> YOUNG LEADERS <span>·</span> FUTURE BUILDERS <span>·</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about" id="about" aria-labelledby="about-heading">
+  <div class="about-watermark" aria-hidden="true">YBHS</div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <div class="about-quote-mark" aria-hidden="true">"</div>
+        <div class="section-label" data-i18n="about_label">About Us</div>
+        <h2 class="section-heading" id="about-heading" data-i18n="about_heading">We Build Builders.</h2>
+        <p class="about-mission" style="margin-top:1.25rem;" data-i18n="about_mission">
+          Young Business Hub of Scotland is a non-profit community built for young, proactive, and developing entrepreneurs. We create the space, connections, and opportunities for ambitious people across Scotland to learn, pitch, grow, and build together.
+        </p>
+        <div class="value-pills" role="list">
+          <div class="pill" role="listitem">🌱 <span data-i18n="pill1">Community</span></div>
+          <div class="pill" role="listitem">🚀 <span data-i18n="pill2">Growth</span></div>
+          <div class="pill" role="listitem">🤝 <span data-i18n="pill3">Collaboration</span></div>
+        </div>
+      </div>
+      <div class="about-right reveal" style="transition-delay:0.15s;">
+        <div class="about-stats-grid" role="list">
+          <div class="about-stat-card" role="listitem">
+            <div class="about-stat-num">21</div>
+            <div class="about-stat-sub" data-i18n="astat1_sub">Active Content</div>
+            <div class="about-stat-label" data-i18n="astat1_label">Posts & Updates</div>
+          </div>
+          <div class="about-stat-card" role="listitem">
+            <div class="about-stat-num">209</div>
+            <div class="about-stat-sub" data-i18n="astat2_sub">Growing Community</div>
+            <div class="about-stat-label" data-i18n="astat2_label">Followers & Members</div>
+          </div>
+          <div class="about-stat-card" role="listitem">
+            <div class="about-stat-num" data-i18n="astat3_num">Scotland</div>
+            <div class="about-stat-sub" data-i18n="astat3_sub">Geographic Reach</div>
+            <div class="about-stat-label" data-i18n="astat3_label">Edinburgh & beyond</div>
+          </div>
+          <div class="about-stat-card" role="listitem">
+            <div class="about-stat-num" data-i18n="astat4_num">Free</div>
+            <div class="about-stat-sub" data-i18n="astat4_sub">Non-Profit</div>
+            <div class="about-stat-label" data-i18n="astat4_label">Independent & Open</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGRAMS ===== -->
+<section class="programs" id="programs" aria-labelledby="programs-heading">
+  <div class="container">
+    <div class="programs-header reveal">
+      <div class="section-label" style="justify-content:center;" data-i18n="programs_label">Our Programs</div>
+      <h2 class="section-heading" id="programs-heading" data-i18n="programs_heading">What We Run</h2>
+    </div>
+
+    <div class="programs-grid">
+      <!-- Featured: Business Project Pitch -->
+      <article class="program-card featured reveal" style="transition-delay:0.05s;" aria-label="Business Project Pitch">
+        <div class="program-card-top"></div>
+        <div class="program-card-body">
+          <div class="program-tag tag-flagship" data-i18n="prog1_tag">FLAGSHIP EVENT</div>
+          <h3 class="program-title" data-i18n="prog1_title">Business Project Pitch</h3>
+          <p class="program-desc" data-i18n="prog1_desc">
+            Win mentorship, potential funding, and the opportunity to meet entrepreneurs who could become your business partners. Present your idea, get feedback from experienced founders, and connect with Scotland's next generation of business leaders.
+          </p>
+          <p class="program-location">📍 <span data-i18n="prog1_location">Edinburgh · Regular Events</span></p>
+          <a href="https://forms.gle/H3WWvBavbr5zhJG" target="_blank" rel="noopener noreferrer" class="program-cta">
+            <span data-i18n="prog1_cta">Submit Your Pitch</span> →
+          </a>
+        </div>
+        <div class="program-card-visual" aria-hidden="true">🚀</div>
+      </article>
+
+      <!-- Card 2: Business Ideas Training -->
+      <article class="program-card reveal" style="transition-delay:0.1s;" aria-label="Business Ideas Training">
+        <div class="program-card-top" style="background:linear-gradient(90deg,var(--gold),#f97316);"></div>
+        <div class="program-card-body">
+          <div class="program-tag tag-workshop" data-i18n="prog2_tag">WORKSHOP</div>
+          <h3 class="program-title" data-i18n="prog2_title">Generating Business Ideas Training</h3>
+          <p class="program-desc" data-i18n="prog2_desc">
+            Interactive workshops on developing and validating business ideas. Learn proven frameworks, explore market opportunities, and stress-test your concepts with peers and mentors.
+          </p>
+          <a href="#join" class="program-cta" style="background:rgba(251,191,36,0.15);color:var(--gold);border:1px solid rgba(251,191,36,0.4);">
+            <span data-i18n="prog2_cta">Apply Now</span> →
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 3: Event-Driven Entrepreneurship -->
+      <article class="program-card reveal" style="transition-delay:0.15s;" aria-label="Event-Driven Entrepreneurship">
+        <div class="program-card-top" style="background:linear-gradient(90deg,#0891b2,var(--cyan));"></div>
+        <div class="program-card-body">
+          <div class="program-tag tag-series" data-i18n="prog3_tag">SERIES</div>
+          <h3 class="program-title" data-i18n="prog3_title">Event-Driven Entrepreneurship</h3>
+          <p class="program-desc" data-i18n="prog3_desc">
+            A curated event series focused on practical entrepreneurship skills. Each session brings real-world insights from founders, investors, and leaders who have built something meaningful.
+          </p>
+          <a href="#join" class="program-cta" style="background:rgba(0,212,255,0.1);color:var(--cyan);border:1px solid rgba(0,212,255,0.4);">
+            <span data-i18n="prog3_cta">Learn More</span> →
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SPEAKERS ===== -->
+<section class="speakers" id="speakers" aria-labelledby="speakers-heading">
+  <div class="container">
+    <div class="speakers-header reveal">
+      <div class="section-label" style="justify-content:center;" data-i18n="speakers_label">Featured Speakers</div>
+      <h2 class="section-heading" id="speakers-heading" data-i18n="speakers_heading">Learn From Leaders</h2>
+    </div>
+
+    <div class="speakers-grid">
+      <!-- Speaker 1 -->
+      <article class="speaker-card reveal" style="transition-delay:0.05s;" aria-label="Ian Adornado speaker card">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <div class="speaker-avatar" aria-hidden="true">IA</div>
+          <div class="speaker-info">
+            <div class="speaker-name">Ian Adornado</div>
+            <div class="speaker-role" data-i18n="spk1_role">VP at Barclays</div>
+          </div>
+        </div>
+        <div class="speaker-talk" data-i18n="spk1_talk">"AI, Banking and Global Careers"</div>
+        <div class="speaker-date">📅 Thursday 26 Feb · 5:30–7:00PM</div>
+      </article>
+
+      <!-- Speaker 2 -->
+      <article class="speaker-card reveal" style="transition-delay:0.1s;" aria-label="Eleftheria Pavlou speaker card">
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <div class="speaker-avatar" style="background:linear-gradient(135deg,#a855f7,var(--cyan));" aria-hidden="true">EP</div>
+          <div class="speaker-info">
+            <div class="speaker-name">Eleftheria Pavlou</div>
+            <div class="speaker-role" data-i18n="spk2_role">Founder · Independent Actor</div>
+          </div>
+        </div>
+        <div class="speaker-talk" data-i18n="spk2_talk">"What Businesses Can Learn From Artists"</div>
+        <div class="speaker-date">📅 10/10/2025 · 6:00–8:00PM</div>
+      </article>
+
+      <!-- Coming Soon -->
+      <div class="speaker-placeholder reveal" style="transition-delay:0.15s;" role="region" aria-label="More events coming soon">
+        <div class="speaker-placeholder-icon" aria-hidden="true">🎙️</div>
+        <p class="speaker-placeholder-text" data-i18n="spk_coming">More speakers & events coming soon. Follow us on Instagram to stay updated.</p>
+        <a href="https://www.instagram.com/youngbusiness.scot" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="padding:0.6rem 1.4rem;font-size:0.82rem;" data-i18n="spk_follow">Follow on Instagram →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== JOIN CTA ===== -->
+<section class="join-section" id="join" aria-labelledby="join-heading">
+  <div class="join-bg-shapes" aria-hidden="true">
+    <div class="join-shape join-shape-1"></div>
+    <div class="join-shape join-shape-2"></div>
+    <div class="join-shape join-shape-3"></div>
+  </div>
+  <div class="join-content reveal">
+    <h2 class="join-heading" id="join-heading" data-i18n="join_heading">Ready to Build Something?</h2>
+    <p class="join-sub" data-i18n="join_sub">Join our community of ambitious young entrepreneurs across Scotland. Pitch your idea, find your people, and build something that matters.</p>
+    <div class="join-btns">
+      <a href="https://forms.gle/H3WWvBavbr5zhJG" target="_blank" rel="noopener noreferrer" class="btn-white">
+        <span data-i18n="join_cta1">Submit Your Business Pitch</span>
+      </a>
+      <a href="https://www.instagram.com/youngbusiness.scot" target="_blank" rel="noopener noreferrer" class="btn-outline-white">
+        <span data-i18n="join_cta2">Follow on Instagram</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSTAGRAM ===== -->
+<section class="instagram-section" id="instagram" aria-labelledby="ig-heading">
+  <div class="container">
+    <div class="instagram-header reveal">
+      <div class="section-label" style="justify-content:center;" data-i18n="ig_label">Instagram</div>
+      <h2 class="section-heading" id="ig-heading" data-i18n="ig_heading">Follow Our Journey</h2>
+    </div>
+
+    <div class="instagram-grid reveal" style="transition-delay:0.1s;">
+      <div class="ig-card ig-1">
+        <div class="ig-card-bg"><span class="ig-icon" aria-hidden="true">🚀</span></div>
+        <div class="ig-overlay"><span class="ig-type" data-i18n="ig_type1">EVENT</span></div>
+      </div>
+      <div class="ig-card ig-2">
+        <div class="ig-card-bg"><span class="ig-icon" aria-hidden="true">💡</span></div>
+        <div class="ig-overlay"><span class="ig-type" data-i18n="ig_type2">WORKSHOP</span></div>
+      </div>
+      <div class="ig-card ig-3">
+        <div class="ig-card-bg"><span class="ig-icon" aria-hidden="true">🎤</span></div>
+        <div class="ig-overlay"><span class="ig-type" data-i18n="ig_type3">SPEAKER</span></div>
+      </div>
+      <div class="ig-card ig-4">
+        <div class="ig-card-bg"><span class="ig-icon" aria-hidden="true">🤝</span></div>
+        <div class="ig-overlay"><span class="ig-type" data-i18n="ig_type4">NETWORKING</span></div>
+      </div>
+      <div class="ig-card ig-5">
+        <div class="ig-card-bg"><span class="ig-icon" aria-hidden="true">📊</span></div>
+        <div class="ig-overlay"><span class="ig-type" data-i18n="ig_type5">PITCH</span></div>
+      </div>
+      <div class="ig-card ig-6">
+        <div class="ig-card-bg"><span class="ig-icon" aria-hidden="true">🌱</span></div>
+        <div class="ig-overlay"><span class="ig-type" data-i18n="ig_type6">COMMUNITY</span></div>
+      </div>
+    </div>
+
+    <div class="ig-cta reveal" style="transition-delay:0.2s;">
+      <a href="https://www.instagram.com/youngbusiness.scot" target="_blank" rel="noopener noreferrer" class="ig-handle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+        </svg>
+        @youngbusiness.scot
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT / FOOTER ===== -->
+<footer id="contact" aria-labelledby="contact-heading">
+  <div class="contact-section">
+    <div class="contact-top container reveal">
+      <div class="section-label" style="justify-content:center;" data-i18n="contact_label">Contact</div>
+      <h2 class="contact-heading" id="contact-heading" data-i18n="contact_heading">Get In Touch</h2>
+      <p class="contact-sub" data-i18n="contact_sub">Have questions or want to collaborate? Reach us on Instagram or submit your business idea directly.</p>
+      <div class="contact-btns">
+        <a href="https://www.instagram.com/youngbusiness.scot" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <span data-i18n="contact_cta1">Instagram DM</span> →
+        </a>
+        <a href="https://forms.gle/H3WWvBavbr5zhJG" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          <span data-i18n="contact_cta2">Submit Pitch Form</span> →
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom container">
+      <a href="#" class="footer-logo" aria-label="Young Business Hub of Scotland Home">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="16" cy="10" r="5" stroke="#6c3fff" stroke-width="1.5" fill="none"/>
+          <path d="M16 15 Q13 18 12 22" stroke="#6c3fff" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <path d="M16 15 Q19 18 20 22" stroke="#6c3fff" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <path d="M16 22 L16 29" stroke="#6c3fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11 9 Q9 7 10 5" stroke="#6c3fff" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M21 9 Q23 7 22 5" stroke="#6c3fff" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+          <path d="M16 5 L16 3" stroke="#6c3fff" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="16" cy="10" r="2.5" fill="rgba(108,63,255,0.3)"/>
+        </svg>
+        <div class="footer-logo-text">
+          <span class="footer-logo-main">Young Business Hub</span>
+          <span class="footer-logo-sub">of Scotland</span>
+        </div>
+      </a>
+
+      <ul class="footer-links">
+        <li><a href="#about" data-i18n="nav_about">About</a></li>
+        <li><a href="#programs" data-i18n="nav_programs">Programs</a></li>
+        <li><a href="#speakers" data-i18n="nav_speakers">Events</a></li>
+        <li><a href="#join" data-i18n="nav_join">Join Us</a></li>
+      </ul>
+
+      <div class="footer-copy">
+        <div data-i18n="footer_copy">© 2026 Young Business Hub of Scotland</div>
+        <div style="margin-top:0.25rem;" data-i18n="footer_copy2">Non-profit Organisation · Edinburgh, Scotland</div>
+      </div>
+    </div>
+  </div>
+</footer>
+</main>
+
+<script>
+  // ===== INTERNATIONALIZATION =====
+  const i18n = {
+    en: {
+      nav_logo_main: "Young Business Hub",
+      nav_logo_sub: "of Scotland",
+      nav_about: "About",
+      nav_programs: "Programs",
+      nav_speakers: "Events",
+      nav_speakers_link: "Speakers",
+      nav_join: "Join Us",
+      nav_cta: "Submit Pitch →",
+      nav_cta_long: "Submit Your Pitch →",
+
+      hero_badge: "Non-profit · Edinburgh, Scotland",
+      hero_line1: "YOUNG",
+      hero_line2: "BUSINESS",
+      hero_line3: "HUB",
+      hero_line3_sub: "of Scotland",
+      hero_sub: "A community of young, proactive, and developing entrepreneurs across Scotland.",
+      hero_cta1: "Submit Your Pitch",
+      hero_cta2: "Learn More",
+      stat1: "Community Members",
+      stat2_num: "Regular",
+      stat2: "Events",
+      stat3_num: "Non-Profit",
+      stat3: "Organisation",
+
+      about_label: "About Us",
+      about_heading: "We Build Builders.",
+      about_mission: "Young Business Hub of Scotland is a non-profit community built for young, proactive, and developing entrepreneurs. We create the space, connections, and opportunities for ambitious people across Scotland to learn, pitch, grow, and build together.",
+      pill1: "Community",
+      pill2: "Growth",
+      pill3: "Collaboration",
+      astat1_sub: "Active Content",
+      astat1_label: "Posts & Updates",
+      astat2_sub: "Growing Community",
+      astat2_label: "Followers & Members",
+      astat3_num: "Scotland",
+      astat3_sub: "Geographic Reach",
+      astat3_label: "Edinburgh & beyond",
+      astat4_num: "Free",
+      astat4_sub: "Non-Profit",
+      astat4_label: "Independent & Open",
+
+      programs_label: "Our Programs",
+      programs_heading: "What We Run",
+      prog1_tag: "FLAGSHIP EVENT",
+      prog1_title: "Business Project Pitch",
+      prog1_desc: "Win mentorship, potential funding, and the opportunity to meet entrepreneurs who could become your business partners. Present your idea, get feedback from experienced founders, and connect with Scotland's next generation of business leaders.",
+      prog1_location: "Edinburgh · Regular Events",
+      prog1_cta: "Submit Your Pitch",
+      prog2_tag: "WORKSHOP",
+      prog2_title: "Generating Business Ideas Training",
+      prog2_desc: "Interactive workshops on developing and validating business ideas. Learn proven frameworks, explore market opportunities, and stress-test your concepts with peers and mentors.",
+      prog2_cta: "Apply Now",
+      prog3_tag: "SERIES",
+      prog3_title: "Event-Driven Entrepreneurship",
+      prog3_desc: "A curated event series focused on practical entrepreneurship skills. Each session brings real-world insights from founders, investors, and leaders who have built something meaningful.",
+      prog3_cta: "Learn More",
+
+      speakers_label: "Featured Speakers",
+      speakers_heading: "Learn From Leaders",
+      spk1_role: "VP at Barclays",
+      spk1_talk: '"AI, Banking and Global Careers"',
+      spk2_role: "Founder · Independent Actor",
+      spk2_talk: '"What Businesses Can Learn From Artists"',
+      spk_coming: "More speakers & events coming soon. Follow us on Instagram to stay updated.",
+      spk_follow: "Follow on Instagram →",
+
+      join_heading: "Ready to Build Something?",
+      join_sub: "Join our community of ambitious young entrepreneurs across Scotland. Pitch your idea, find your people, and build something that matters.",
+      join_cta1: "Submit Your Business Pitch",
+      join_cta2: "Follow on Instagram",
+
+      ig_label: "Instagram",
+      ig_heading: "Follow Our Journey",
+      ig_type1: "EVENT",
+      ig_type2: "WORKSHOP",
+      ig_type3: "SPEAKER",
+      ig_type4: "NETWORKING",
+      ig_type5: "PITCH",
+      ig_type6: "COMMUNITY",
+
+      contact_label: "Contact",
+      contact_heading: "Get In Touch",
+      contact_sub: "Have questions or want to collaborate? Reach us on Instagram or submit your business idea directly.",
+      contact_cta1: "Instagram DM",
+      contact_cta2: "Submit Pitch Form",
+      footer_copy: "© 2026 Young Business Hub of Scotland",
+      footer_copy2: "Non-profit Organisation · Edinburgh, Scotland",
+    },
+    ua: {
+      nav_logo_main: "Молодіжний Бізнес Хаб",
+      nav_logo_sub: "Шотландії",
+      nav_about: "Про нас",
+      nav_programs: "Програми",
+      nav_speakers: "Події",
+      nav_speakers_link: "Спікери",
+      nav_join: "Приєднатись",
+      nav_cta: "Подати заявку →",
+      nav_cta_long: "Подати заявку →",
+
+      hero_badge: "Некомерційна організація · Единбург, Шотландія",
+      hero_line1: "МОЛОДІЖНИЙ",
+      hero_line2: "БІЗНЕС",
+      hero_line3: "ХАБ",
+      hero_line3_sub: "Шотландії",
+      hero_sub: "Спільнота молодих, проактивних та підприємливих людей по всій Шотландії.",
+      hero_cta1: "Подати заявку",
+      hero_cta2: "Дізнатись більше",
+      stat1: "Учасники спільноти",
+      stat2_num: "Регулярні",
+      stat2: "події",
+      stat3_num: "Некомерційна",
+      stat3: "організація",
+
+      about_label: "Про нас",
+      about_heading: "Ми будуємо будівельників.",
+      about_mission: "Молодіжний Бізнес Хаб Шотландії — некомерційна спільнота для молодих, проактивних та підприємливих людей. Ми створюємо простір, зв'язки та можливості для амбітних людей по всій Шотландії — вчитися, пітчити, зростати і будувати разом.",
+      pill1: "Спільнота",
+      pill2: "Зростання",
+      pill3: "Співпраця",
+      astat1_sub: "Активний контент",
+      astat1_label: "Пости й оновлення",
+      astat2_sub: "Зростаюча спільнота",
+      astat2_label: "Підписники й учасники",
+      astat3_num: "Шотландія",
+      astat3_sub: "Географічне охоплення",
+      astat3_label: "Единбург і далі",
+      astat4_num: "Безкоштовно",
+      astat4_sub: "Некомерційна",
+      astat4_label: "Незалежна й відкрита",
+
+      programs_label: "Наші програми",
+      programs_heading: "Що ми проводимо",
+      prog1_tag: "ФЛАГМАНСЬКА ПОДІЯ",
+      prog1_title: "Бізнес-пітч проєктів",
+      prog1_desc: "Отримай менторство, потенційне фінансування та можливість познайомитись з підприємцями, які можуть стати твоїми партнерами. Презентуй ідею, отримай зворотний зв'язок і знайди своє ділове коло.",
+      prog1_location: "Единбург · Регулярні події",
+      prog1_cta: "Подати заявку",
+      prog2_tag: "ТРЕНІНГ",
+      prog2_title: "Генерація бізнес-ідей",
+      prog2_desc: "Інтерактивні воркшопи з розробки та валідації бізнес-ідей. Вивчай перевірені фреймворки, досліджуй ринкові можливості та тестуй концепції разом з однодумцями.",
+      prog2_cta: "Подати заявку зараз",
+      prog3_tag: "СЕРІЯ",
+      prog3_title: "Підприємництво через події",
+      prog3_desc: "Серія заходів, зосереджених на практичних навичках підприємництва. Кожна сесія — реальний досвід засновників, інвесторів і лідерів, які побудували щось вагоме.",
+      prog3_cta: "Дізнатись більше",
+
+      speakers_label: "Запрошені спікери",
+      speakers_heading: "Вчись у лідерів",
+      spk1_role: "Віце-президент Barclays",
+      spk1_talk: '"ШІ, банкінг та глобальна кар\'єра"',
+      spk2_role: "Засновниця · Незалежна акторка",
+      spk2_talk: '"Чого бізнес може навчитись у митців"',
+      spk_coming: "Незабаром більше спікерів і подій. Стежте за нами в Instagram.",
+      spk_follow: "Стежити в Instagram →",
+
+      join_heading: "Готовий щось створити?",
+      join_sub: "Приєднуйся до нашої спільноти амбітних молодих підприємців по всій Шотландії. Пітчуй ідею, знаходь своїх людей та будуй те, що має значення.",
+      join_cta1: "Подати бізнес-пітч",
+      join_cta2: "Стежити в Instagram",
+
+      ig_label: "Instagram",
+      ig_heading: "Стежте за нами",
+      ig_type1: "ПОДІЯ",
+      ig_type2: "ТРЕНІНГ",
+      ig_type3: "СПІКЕР",
+      ig_type4: "НЕТВОРКІНГ",
+      ig_type5: "ПІТЧ",
+      ig_type6: "СПІЛЬНОТА",
+
+      contact_label: "Контакти",
+      contact_heading: "Зв'яжіться з нами",
+      contact_sub: "Є запитання або хочете співпрацювати? Пишіть нам в Instagram або одразу подавайте заявку.",
+      contact_cta1: "Написати в Instagram",
+      contact_cta2: "Форма заявки",
+      footer_copy: "© 2026 Молодіжний Бізнес Хаб Шотландії",
+      footer_copy2: "Некомерційна організація · Единбург, Шотландія",
+    }
+  };
+
+  let currentLang = sessionStorage.getItem('ybhs_lang') || 'en';
+
+  function setLang(lang) {
+    if (lang === currentLang) return;
+    currentLang = lang;
+    sessionStorage.setItem('ybhs_lang', lang);
+
+    // Fade out
+    document.querySelectorAll('[data-i18n]').forEach(el => el.classList.add('lang-fade', 'fading'));
+
+    setTimeout(() => {
+      applyTranslations(lang);
+      updateLangButtons(lang);
+      document.querySelectorAll('[data-i18n]').forEach(el => el.classList.remove('fading'));
+    }, 200);
+  }
+
+  function applyTranslations(lang) {
+    const t = i18n[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) {
+        el.textContent = t[key];
+      }
+    });
+    document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
+  }
+
+  function updateLangButtons(lang) {
+    ['btnEn', 'mobileBtnEn'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.classList.toggle('active', lang === 'en');
+        btn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+      }
+    });
+    ['btnUa', 'mobileBtnUa'].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        btn.classList.toggle('active', lang === 'ua');
+        btn.setAttribute('aria-pressed', lang === 'ua' ? 'true' : 'false');
+      }
+    });
+  }
+
+  // Init translations
+  applyTranslations(currentLang);
+  updateLangButtons(currentLang);
+  document.querySelectorAll('[data-i18n]').forEach(el => el.classList.add('lang-fade'));
+
+  // ===== SCROLL NAV =====
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  // ===== MOBILE MENU =====
+  function toggleMobile() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburgerBtn');
+    const isOpen = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+
+  // Close mobile menu on escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      const menu = document.getElementById('mobileMenu');
+      if (menu.classList.contains('open')) toggleMobile();
+    }
+  });
+
+  // ===== INTERSECTION OBSERVER (Scroll Reveal) =====
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
